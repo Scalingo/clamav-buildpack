@@ -54,6 +54,8 @@ clamav::service::start() {
 	trap 'exit 130' INT
 
 	# Wait before starting the process
+	# This allows to delay freshclam start, so we don't overload ClamAV's
+	# servers.
 	# The particular syntax ensures sleep is interruptible
 	sleep "${start_delay}s" &
 	cmd_pid=$!

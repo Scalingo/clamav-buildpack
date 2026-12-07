@@ -19,8 +19,8 @@ version="${CLAMAV_VERSION:-$( cmn::inventory::get_default "${inventory}" )}"
 if [[ -z "${version}" ]]; then
 	cmn::main::fail 1 <<- EOM
 		Unable to determine which version of ClamAV to deploy.
-		It seems like there is no default version in the inventory file either,
-		which isn't OK.
+		No version was specified, and no default version is set in the
+		inventory file.
 
 		Please:
 		1. Set CLAMAV_VERSION environment variable to the desired value, and
@@ -139,8 +139,8 @@ if ! cmn::file::validate_checksum "${cache_file}" "${archive_checksum}"; then
 		  Please check upstream for a potential explanation and make sure it's
 		  still trustable.
 
-		In all cases, the cached archive has been removed to force a new
-		download during the next deployment attempt.
+		The cached archive has been removed. Please trigger a new deployment to
+		download a fresh copy.
 
 		Aborting.
 	EOM
@@ -205,9 +205,9 @@ stamp_file="${cache_dir:?}/clamav-data/last-freshclam-check"
 if [[ ! -f "${stamp_file}" ]] \
 	|| [[ -n "$( find "${stamp_file}" -mmin +360 -print 2> /dev/null )" ]]
 then
-	cmn::task::start "Building temporary configuration file for Freshclam"
+	cmn::task::start "Building temporary configuration file for FreshClam"
 	mkdir --parents "${cache_dir:?}/clamav-data"
-	# We need a temporary config file for Freshclam to be able to run hereafter
+	# We need a temporary config file for FreshClam to be able to run hereafter
 	echo "DatabaseMirror ${CLAMAV_DATABASE_MIRROR:-"database.clamav.net"}" \
 		> "${tmp_dir:?}/freshclam.conf"
 	echo "DatabaseDirectory ${cache_dir:?}/clamav-data" \
