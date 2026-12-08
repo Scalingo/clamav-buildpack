@@ -161,8 +161,8 @@ cmn::step::start "Setting up"
 
 cmn::task::start "Copying configuration templates"
 for _conf in \
-	"${buildpack_dir:?}/vendor/conf/clamd.conf.erb" \
-	"${buildpack_dir:?}/vendor/conf/freshclam.conf.erb"
+	"${buildpack_dir:?}/resources/conf/clamd.conf.erb" \
+	"${buildpack_dir:?}/resources/conf/freshclam.conf.erb"
 do
 	cp -- "${_conf}" "${clamav_conf_dir}/" 2> /dev/null
 done
@@ -170,14 +170,14 @@ cmn::task::finish
 
 cmn::task::start "Copying profile.d script"
 for _script in \
-	"${buildpack_dir:?}/vendor/profile.d/010-clamav.sh"
+	"${buildpack_dir:?}/resources/profile.d/010-clamav.sh"
 do
 	cp -- "${_script}" "${build_dir:?}/.profile.d/" 2> /dev/null
 done
 cmn::task::finish
 
 cmn::task::start "Copying startup script"
-_script="${buildpack_dir:?}/vendor/start.sh"
+_script="${buildpack_dir:?}/resources/start.sh"
 cp -- "${_script}" "${clamav_dir}/bin/" 2> /dev/null
 cmn::task::finish
 
